@@ -283,7 +283,7 @@ private fun AppVersionCard() {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        BrandMark(Modifier.size(1.dp))
+        BrandMark()
         Column {
             Text("BRUCE MOBILE", color = TextMain, fontSize = 10.sp, fontWeight = FontWeight.Bold)
             Text("v0.2.0  •  UI refresh", color = TextMuted, fontSize = 9.sp)
@@ -390,7 +390,7 @@ private fun StatusDot() {
     val transition = rememberInfiniteTransition(label = "status")
     val alpha by transition.animateFloat(0.35f, 1f,
         infiniteRepeatable(tween(950), RepeatMode.Reverse), label = "status-alpha")
-    Box(Modifier.size(8.dp).background(Color(0xFFFFB86F.copy(alpha)), CircleShape))
+    Box(Modifier.size(8.dp).background(Color(0xFFFFB86F).copy(alpha = alpha), CircleShape))
 }
 
 @Composable
