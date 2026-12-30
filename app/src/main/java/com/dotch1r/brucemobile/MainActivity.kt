@@ -3,9 +3,8 @@ package com.dotch1r.brucemobile
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -14,12 +13,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.togetherWith
-import androidx.compose.animation.using
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -107,14 +100,10 @@ private fun BruceMobileApp() {
                     Column(Modifier.weight(1f).fillMaxHeight()) {
                         TopBar(selected)
                         Spacer(Modifier.height(18.dp))
-                        AnimatedContent(
+                        Crossfade(
                             targetState = selected,
+                            animationSpec = tween(240),
                             modifier = Modifier.weight(1f),
-                            transitionSpec = {
-                                (fadeIn(tween(220)) + slideInVertically(tween(260)) { it / 18 })
-                                    .togetherWith(fadeOut(tween(140)))
-                                    .using(SizeTransform(clip = false))
-                            },
                             label = "screen"
                         ) { page -> PageContent(page, Modifier.fillMaxSize()) }
                     }
@@ -123,14 +112,10 @@ private fun BruceMobileApp() {
                 Column(Modifier.fillMaxSize().padding(horizontal = 17.dp, vertical = 16.dp)) {
                     TopBar(selected)
                     Spacer(Modifier.height(16.dp))
-                    AnimatedContent(
+                    Crossfade(
                         targetState = selected,
+                        animationSpec = tween(240),
                         modifier = Modifier.weight(1f),
-                        transitionSpec = {
-                            (fadeIn(tween(220)) + slideInVertically(tween(260)) { it / 20 })
-                                .togetherWith(fadeOut(tween(130)))
-                                .using(SizeTransform(clip = false))
-                        },
                         label = "mobile-screen"
                     ) { page -> PageContent(page, Modifier.fillMaxSize()) }
                     Spacer(Modifier.height(12.dp))
